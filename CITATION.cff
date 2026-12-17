@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this software and the relevant study when using these scripts."
+title: "Growth genetics in Chinese tongue sole"
+type: software
+authors:
+  - family-names: Li
+    given-names: Yangzhen
+license: MIT
+keywords:
+  - Cynoglossus semilaevis
+  - genomic prediction
+  - genome-wide association
+  - growth
+  - transcriptomics
