@@ -61,7 +61,7 @@ The panel example checks 400 imputed variants in 12 held-out animals. The predic
 
 ## Use the shared growth dataset
 
-Extract `Tongue_sole_growth.zip` under `data/` so that the panel files are in `data/Tongue_sole_growth/01_Genotype/`. Run these checks from the repository root. They read the saved validation design and expression inputs without fitting any models.
+Download the [shared growth dataset](https://doi.org/10.6084/m9.figshare.35370511) from Figshare and extract it under `data/` so that the panel files are in `data/Tongue_sole_growth/01_Genotype/`. Run these checks from the repository root. They read the saved validation design and expression inputs without fitting any models.
 
 ```bash
 set -euo pipefail
