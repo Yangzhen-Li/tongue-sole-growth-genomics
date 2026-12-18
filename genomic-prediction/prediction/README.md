@@ -4,7 +4,7 @@ Compare breeding values from pedigree (ABLUP) and genomic (GBLUP) relationships.
 
 ## Try the example
 
-Run these commands from `paper1/prediction` with R, the R package `data.table`, PLINK 2 (`plink2`) and HIBLUP (`hiblup`) on your PATH. The example was tested with R 4.5.3, data.table 1.17.8, PLINK 2.0 a6.9LM and HIBLUP 1.7.0 on Linux. Install the external programs separately under their respective terms. Run `plink2 --version` to check for PLINK 2.0 a6.9LM or newer. This module only uses PLINK 2.
+Run these commands from `genomic-prediction/prediction` with R, the R package `data.table`, PLINK 2 (`plink2`) and HIBLUP (`hiblup`) on your PATH. The example was tested with R 4.5.3, data.table 1.17.8, PLINK 2.0 a6.9LM and HIBLUP 1.7.0 on Linux. Install the external programs separately under their respective terms. Run `plink2 --version` to check for PLINK 2.0 a6.9LM or newer. This module only uses PLINK 2.
 
 We used HIBLUP 1.6.0 for the original relationship matrices, genetic parameters and random cross-validation. We used 1.7.0 for the sex-limited bivariate models, the family-wise comparison across densities and the DR2 sensitivity analysis.
 
@@ -20,7 +20,7 @@ The example simulates 420 offspring from 42 full-sib families, with two sires pe
 
 ## Use the shared growth data
 
-The prediction cohort contains all 1,222 offspring. From `paper1/prediction`, set `data` to the extracted `Tongue_sole_growth` directory. Run this check first with the default density and validation settings.
+The prediction cohort contains all 1,222 offspring. From `genomic-prediction/prediction`, set `data` to the extracted `Tongue_sole_growth` directory. Run this check first with the default density and validation settings.
 
 ```bash
 data=../../data/Tongue_sole_growth

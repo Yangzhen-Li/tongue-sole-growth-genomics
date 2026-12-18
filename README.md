@@ -10,25 +10,25 @@ The scripts are organized by research question. You can run a single module with
 
 ## Analyses
 
-### Paper 1 · Genotype imputation and genomic prediction for growth traits in tongue sole
+### Genotype imputation and genomic prediction for growth traits in tongue sole
 
 We used 102 offspring genotyped on both platforms to evaluate imputation. For prediction, we compared pedigree and genomic models in 1,222 offspring. Random cross-validation and withholding full-sib families answer different questions about how prediction transfers across relatives.
 
 | Module | Main analyses |
 |---|---|
-| [Imputation and validation](paper1/imputation/README.md) | Panel QC, chromosome-wise Beagle imputation, concordance, dosage r², reference size and composition, relatedness |
-| [Parentage](paper1/parentage/README.md) | LD pruning and diploid parentage assignment with APIS |
-| [Genetic parameters and prediction](paper1/prediction/README.md) | Marker panels from 500 to 100,000 SNPs, ABLUP and GBLUP, heritability, genetic correlations, sex-limited models and repeated cross-validation |
+| [Imputation and validation](genomic-prediction/imputation/README.md) | Panel QC, chromosome-wise Beagle imputation, concordance, dosage r², reference size and composition, relatedness |
+| [Parentage](genomic-prediction/parentage/README.md) | LD pruning and diploid parentage assignment with APIS |
+| [Genetic parameters and prediction](genomic-prediction/prediction/README.md) | Marker panels from 500 to 100,000 SNPs, ABLUP and GBLUP, heritability, genetic correlations, sex-limited models and repeated cross-validation |
 
-### Paper 2 · Statistical dissection of the genomic architecture of growth traits in tongue sole
+### Statistical dissection of the genomic architecture of growth traits in tongue sole
 
 We mapped body weight (BW) and body length (BL) in the 1,214 offspring retained for GWAS. We then examined the chromosome 6 association within families, estimated its contribution to SNP variance and compared tissue expression in a separate group of animals ranked by predicted BW.
 
 | Module | Main analyses |
 |---|---|
-| [Association mapping](paper2/mapping/README.md) | LOCO GWAS, stratified scans, LD-adjusted thresholds, COJO, reciprocal conditioning, GLS–SuSiE and fastBAT |
-| [Regional analyses](paper2/regional/README.md) | Within-family tests, blocked permutations, two-component GREML and SNP-by-sex interaction |
-| [Expression](paper2/expression/README.md) | Indirect GBLUP, paired-end RNA-seq processing, tissue-specific DESeq2 contrasts and directional GO and KEGG enrichment |
+| [Association mapping](growth-architecture/mapping/README.md) | LOCO GWAS, stratified scans, LD-adjusted thresholds, COJO, reciprocal conditioning, GLS–SuSiE and fastBAT |
+| [Regional analyses](growth-architecture/regional/README.md) | Within-family tests, blocked permutations, two-component GREML and SNP-by-sex interaction |
+| [Expression](growth-architecture/expression/README.md) | Indirect GBLUP, paired-end RNA-seq processing, tissue-specific DESeq2 contrasts and directional GO and KEGG enrichment |
 
 ## Try an example
 
@@ -42,7 +42,7 @@ python3 tests/demo_panels.py results/panels-demo
 
 # ABLUP and GBLUP with reduced cross-validation settings
 (
-  cd paper1/prediction
+  cd genomic-prediction/prediction
   Rscript simulate.R demo
   DENSITIES=220 PANEL_REPS=2 CV_REPEATS=2 CV_FOLDS=3 \
     Rscript panels.R demo/traits.tsv demo/full demo/scaffold demo/work
@@ -51,13 +51,13 @@ python3 tests/demo_panels.py results/panels-demo
 )
 
 # Four simulated chromosomes and a shared association region
-(cd paper2/mapping && python3 demo.py ../../results/mapping-demo)
+(cd growth-architecture/mapping && python3 demo.py ../../results/mapping-demo)
 
 # Simulated liver libraries, GEBV contrasts and enrichment
 Rscript tests/demo_expression.R results/expression-demo
 ```
 
-The panel example checks 400 imputed variants in 12 held-out animals. The prediction example writes fold scores and individual predictions for random and family-wise partitions. The mapping example also supplies inputs for the [regional examples](paper2/regional/README.md). The expression example tests all four contrasts and both enrichment directions.
+The panel example checks 400 imputed variants in 12 held-out animals. The prediction example writes fold scores and individual predictions for random and family-wise partitions. The mapping example also supplies inputs for the [regional examples](growth-architecture/regional/README.md). The expression example tests all four contrasts and both enrichment directions.
 
 ## Use the shared growth dataset
 
@@ -67,22 +67,22 @@ Download the [shared growth dataset](https://doi.org/10.6084/m9.figshare.3537051
 set -euo pipefail
 data="$PWD/data/Tongue_sole_growth"
 (
-  cd paper1/prediction
+  cd genomic-prediction/prediction
   saved="$data/04_Genomic_prediction"
   SAVED_DESIGN="$saved" CHECK_ONLY=1 Rscript panels.R \
     "$data/02_Phenotype/phenotype.tsv" "$data/01_Genotype/Sole_growth_1222" \
     "$saved/Unimputed_1222" work
 )
-Rscript paper2/expression/differential.R --check-archive \
+Rscript growth-architecture/expression/differential.R --check-archive \
   "$data/06_Transcriptome" results/rna-inputs
 ```
 
 | Question | Where to start |
 |---|---|
-| How did marker density and family structure affect prediction? | [Prediction](paper1/prediction/README.md) uses the two panels, 40 recorded marker lists and both sets of validation folds for 1,222 offspring. |
-| Which variants were associated with growth? | [Mapping](paper2/mapping/README.md) can import the saved combined scans and REML estimates directly. To rerun the scans, use the GWAS marker list, the 1,214 GWAS records and the matching principal components for each analysis. |
-| Did the associations persist within families? | [Regional tests](paper2/regional/README.md) can select the eight markers from the two pooled summary files and run within-family tests without repeating the scans. The recorded permutation order is in `07_Design/permutation_order.tsv`. |
-| Which genes differed between groups ranked by predicted BW? | [Expression](paper2/expression/README.md) reads the gene count matrix and library metadata for 20 other fish. |
+| How did marker density and family structure affect prediction? | [Prediction](genomic-prediction/prediction/README.md) uses the two panels, 40 recorded marker lists and both sets of validation folds for 1,222 offspring. |
+| Which variants were associated with growth? | [Mapping](growth-architecture/mapping/README.md) can import the saved combined scans and REML estimates directly. To rerun the scans, use the GWAS marker list, the 1,214 GWAS records and the matching principal components for each analysis. |
+| Did the associations persist within families? | [Regional tests](growth-architecture/regional/README.md) can select the eight markers from the two pooled summary files and run within-family tests without repeating the scans. The recorded permutation order is in `07_Design/permutation_order.tsv`. |
+| Which genes differed between groups ranked by predicted BW? | [Expression](growth-architecture/expression/README.md) reads the gene count matrix and library metadata for 20 other fish. |
 
 Keep the full set of 1,222 genotypes for the GWAS-filtered background matrices and fastBAT LD reference. Use the 1,214 records in `02_Phenotype/GWAS_covariates.tsv` for association. The full `phenotype.tsv` contains 1,222 offspring and flags those same 1,214 with `GWAS_included = 1`. The shared PLINK files use FID 0 and a unique IID. When starting from your own VCFs, the panel builder sets FID to IID. Match both fields to the panel in use.
 

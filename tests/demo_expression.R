@@ -26,7 +26,7 @@ put(data.frame(gene_id=gene,GO=paste0("term",ceiling(seq_along(gene)/50))),"go.t
 put(data.frame(gene_id=gene,KO=paste0("K",ceiling(seq_along(gene)/2))),"ko.tsv")
 put(data.frame(pathway=paste0("path",ceiling((1:700)/25)),KO=paste0("K",1:700)),"pathways.tsv")
 run <- function(s, files) {
-    status <- system2("Rscript",shQuote(c(file.path("paper2/expression",s),file.path(out,files))))
+    status <- system2("Rscript",shQuote(c(file.path("growth-architecture/expression",s),file.path(out,files))))
     if(status!=0) stop(s)
 }
 run("differential.R",c("scores.tsv","libraries.tsv","counts.tsv","de","candidates.txt"))

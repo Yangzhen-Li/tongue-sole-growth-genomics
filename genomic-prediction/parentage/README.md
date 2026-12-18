@@ -6,7 +6,7 @@ The shared growth data include pedigree records and offspring genotypes. Use the
 
 ## Prepare the assignment panel
 
-Start with a coordinate-sorted autosomal PLINK panel containing all candidate sires, dams and offspring. Use unique sample and variant IDs. Run the commands from `paper1/parentage` with PLINK 2, PLINK 1.9, Python 3 and R with APIS 2.0.8.
+Start with a coordinate-sorted autosomal PLINK panel containing all candidate sires, dams and offspring. Use unique sample and variant IDs. Run the commands from `genomic-prediction/parentage` with PLINK 2, PLINK 1.9, Python 3 and R with APIS 2.0.8.
 
 ```bash
 plink2 --bfile population --max-alleles 2 --snps-only just-acgt \

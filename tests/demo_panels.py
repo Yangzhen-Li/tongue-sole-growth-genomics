@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 rng = random.Random(41)
-base = Path(__file__).resolve().parents[1] / "paper1" / "imputation"
+base = Path(__file__).resolve().parents[1] / "genomic-prediction" / "imputation"
 out = Path(sys.argv[1]).resolve()
 out.mkdir(parents=True)
 high = [f"fish{i}" for i in range(48)]

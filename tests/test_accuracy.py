@@ -6,7 +6,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "paper1/imputation/accuracy.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "genomic-prediction/imputation/accuracy.py"
 HEADER = """##fileformat=VCFv4.2
 ##contig=<ID=1,length=500>
 ##INFO=<ID=IMP,Number=0,Type=Flag,Description="Imputed">

@@ -6,7 +6,7 @@ The analysis ranks genotyped animals with no measured body weight using a separa
 
 ## Use the shared growth dataset
 
-From `paper2/expression`, set `rna` to the extracted transcriptome directory. The example assumes that the archive was extracted under `data/` at the repository root.
+From `growth-architecture/expression`, set `rna` to the extracted transcriptome directory. The example assumes that the archive was extracted under `data/` at the repository root.
 
 ```bash
 set -euo pipefail
@@ -24,11 +24,11 @@ The shared archive provides scores and counts. Steps 1 and 2 below describe how 
 
 ## Adapt the analysis to another population
 
-Run from `paper2/expression`. Set `data=../../data` and `out=../../results/rna` if you start at step 2 or 3. For existing scores and raw counts, use step 3.
+Run from `growth-architecture/expression`. Set `data=../../data` and `out=../../results/rna` if you start at step 2 or 3. For existing scores and raw counts, use step 3.
 
 ## 1. Rank expression samples
 
-Use the training VCF from [panel construction](../../paper1/imputation/). Impute the expression samples separately against the production reference. All target samples must be absent from both the reference and the phenotype training set. The target VCF for this step has already passed assay QC.
+Use the training VCF from [panel construction](../../genomic-prediction/imputation/). Impute the expression samples separately against the production reference. All target samples must be absent from both the reference and the phenotype training set. The target VCF for this step has already passed assay QC.
 
 ```bash
 set -euo pipefail
@@ -36,9 +36,9 @@ data=../../data
 panels=../../results/panels
 out=../../results/rna
 mkdir -p "$out"
-python3 ../../paper1/imputation/panels.py impute --reference "$panels/qc/wgs.vcf.gz" \
+python3 ../../genomic-prediction/imputation/panels.py impute --reference "$panels/qc/wgs.vcf.gz" \
     --target "$data/rna_capture.vcf.gz" --out "$out/imputed"
-python3 ../../paper1/imputation/panels.py combine --training "$panels/data/gwas.vcf.gz" \
+python3 ../../genomic-prediction/imputation/panels.py combine --training "$panels/data/gwas.vcf.gz" \
     --target "$out/imputed/imputed.vcf.gz" --out "$out/genotypes"
 python3 score.py "$out/genotypes/combined" "$data/cohort.tsv" "$data/rna.ids" "$out/ranking"
 ```
@@ -103,7 +103,7 @@ The second command uses clusterProfiler (tested with 4.18.4) with local term mem
 
 ## Recalculate the published liver enrichment statistics
 
-From `paper2/expression`, use the archived counts for all 15,000 GO and KEGG tests. This step requires only base R. It recalculates one-sided hypergeometric P values and applies Benjamini–Hochberg correction separately for each database and direction. Select rows with `p.adjust < 0.05` to recover the significant terms in Tables S3 and S4.
+From `growth-architecture/expression`, use the archived counts for all 15,000 GO and KEGG tests. This step requires only base R. It recalculates one-sided hypergeometric P values and applies Benjamini–Hochberg correction separately for each database and direction. Select rows with `p.adjust < 0.05` to recover the significant terms in Tables S3 and S4.
 
 ```bash
 Rscript replay_enrichment.R ../../data/Tongue_sole_growth/06_Transcriptome/liver_enrichment_counts.tsv.gz \

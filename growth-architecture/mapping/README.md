@@ -2,9 +2,9 @@
 
 Use this module to map body weight (BW) and body length (BL), test how much two lead markers add to the same model and fine-map a region with a chromosome-excluded relationship matrix.
 
-Run all commands from `paper2/mapping`. The scripts use Bash, GNU coreutils, cmp, awk, PLINK 1.9 (`plink`, tested with v1.9.0-b.8), GCTA (`gcta64`, tested with 1.94.1), and R with `data.table`, `R.utils` and `susieR` (tested with 0.14.2). With Python 3.9+ you can try the complete pooled analysis on four simulated chromosomes.
+Run all commands from `growth-architecture/mapping`. The scripts use Bash, GNU coreutils, cmp, awk, PLINK 1.9 (`plink`, tested with v1.9.0-b.8), GCTA (`gcta64`, tested with 1.94.1), and R with `data.table`, `R.utils` and `susieR` (tested with 0.14.2). With Python 3.9+ you can try the complete pooled analysis on four simulated chromosomes.
 
-Check that `plink --version` starts with `PLINK v1.9`. PuTTY also installs a command named `plink`. For the PLINK 2 export in the regional workflow, check `plink2 --version` and use a6.9LM or newer. Run `meff.R` and the other R scripts from `paper2/mapping` so they can load `common.R`.
+Check that `plink --version` starts with `PLINK v1.9`. PuTTY also installs a command named `plink`. For the PLINK 2 export in the regional workflow, check `plink2 --version` and use a6.9LM or newer. Run `meff.R` and the other R scripts from `growth-architecture/mapping` so they can load `common.R`.
 
 ```bash
 python3 demo.py ../../results/mapping-demo

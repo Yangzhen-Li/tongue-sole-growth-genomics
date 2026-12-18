@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "paper2/regional"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "growth-architecture/regional"))
 from from_summary import select
 
 HEADER = b"Chr SNP bp A1 A2 Freq b se p\n"

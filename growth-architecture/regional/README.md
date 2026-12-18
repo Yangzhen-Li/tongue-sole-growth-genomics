@@ -2,11 +2,11 @@
 
 Check that `plink --version` starts with `PLINK v1.9`. Some systems install PuTTY under the same command name. For PLINK 2 steps, check `plink2 --version` and use a6.9LM or later.
 
-Run the examples from `paper2/regional`. The [mapping workflow](../mapping/) provides the combined scan, discovery markers, five PCs and a chromosome-excluded GRM. The three analyses can run separately.
+Run the examples from `growth-architecture/regional`. The [mapping workflow](../mapping/) provides the combined scan, discovery markers, five PCs and a chromosome-excluded GRM. The three analyses can run separately.
 
 ## Start from the shared GWAS summary files
 
-Run the following from `paper2/regional` with Python 3.9+, PLINK 2 and R. Extract the data archive under `data/` in the repository root. The helper counts the markers in the GWAS SNP list and streams the two pooled GCTA files in that same marker order. It checks the paired allele labels, selects the union of sites with P below 1/M for either trait and exports just those genotypes from the full panel. The study files yield eight SNPs.
+Run the following from `growth-architecture/regional` with Python 3.9+, PLINK 2 and R. Extract the data archive under `data/` in the repository root. The helper counts the markers in the GWAS SNP list and streams the two pooled GCTA files in that same marker order. It checks the paired allele labels, selects the union of sites with P below 1/M for either trait and exports just those genotypes from the full panel. The study files yield eight SNPs.
 
 ```bash
 set -euo pipefail
